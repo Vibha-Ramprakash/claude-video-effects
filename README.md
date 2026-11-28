@@ -133,4 +133,14 @@ Free tools:
 New effects every week on Instagram: [@vibha.in.progress](https://instagram.com/vibha.in.progress)
 
 ## Credits
-Face tracking: [OpenCV YuNet](https://github.com/opencv/opencv_zoo) (MIT). Person cut-out: [MediaPipe Selfie Segmenter](https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter) (Apache 2.0). Fonts: Archivo Black, Instrument Serif, Space Mono, Inter, Anton, Montserrat (SIL OFL) and Permanent Marker (Apache 2.0); licences are in `fonts/`. Everything else: MIT, see `LICENSE`.
+Face tracking: [OpenCV YuNet](https://github.com/opencv/opencv_zoo) (MIT). Person cut-out: [MediaPipe Selfie Segmenter](https://ai.google.dev/edge/mediapipe/solutions/vision/image_segmenter) (Apache 2.0). Fonts: Archivo Black, Instrument Serif, Space Mono, Inter, Anton, Montserrat (SIL OFL) and Permanent Marker (Apache 2.0); licences are in `fonts/`. Everything else: see the licence below.
+
+## Licence: free to use, not to resell
+
+- ✅ Use the effects in your own videos, including paid client and brand work
+- ✅ Change them for your own edits
+- ❌ Don't sell them, repackage them, or build them into a product, course, template pack, plugin or app that competes with this pack or with Hop Studio
+
+This covers every effect in this repo, including the ones published before 28 November 2026. None of them are for resale.
+
+Licence: [PolyForm Shield 1.0.0](https://polyformproject.org/licenses/shield/1.0.0), full text in [`LICENSE`](LICENSE). Fonts and models keep their own licences (see Credits). Want to use the effects inside something you sell? Message me on Instagram first: [@vibha.in.progress](https://instagram.com/vibha.in.progress)
