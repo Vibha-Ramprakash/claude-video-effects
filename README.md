@@ -1,10 +1,10 @@
-# 51 Free Video Effects for Claude
+# 56 Free Video Effects for Claude
 
 Free viral video effects for Instagram Reels, TikTok and YouTube Shorts, made inside Claude Code. Drop your video into Claude, type `/effects` and the name of an effect. That's the whole edit.
 
 Made by [@vibha.in.progress](https://instagram.com/vibha.in.progress) 💛
 
-> **Want the full studio?** These are the free starter versions from **[Hop Studio, my AI video editing studio inside Claude](https://vibha.is/ai-video-studio?source=effects-repo)**: 220+ video effects, 47 caption styles and 190+ sound effects, with sound design and hand-tuned timing. It runs on the Claude plan you already have.
+> **Want the full studio?** These are the free starter versions from **[Hop Studio, my AI video editing studio inside Claude](https://vibha.is/ai-video-studio?source=effects-repo)**: 300+ video effects, 47 caption styles and 190+ sound effects, with sound design and hand-tuned timing. It runs on the Claude plan you already have.
 
 ![The first 45 effects](assets/preview.jpg)
 
@@ -41,7 +41,7 @@ Claude checks a few frames first, fixes anything that covers your face, then ren
 
 You can stack effects in one go: *"Add locked-on from 6 to 10s, then orbit from 10 to 13s, then a reject stamp on 'no'."*
 
-## The 51 effects
+## The 56 effects
 
 | # | Type this | What happens |
 |---|---|---|
@@ -96,6 +96,11 @@ You can stack effects in one go: *"Add locked-on from 6 to 10s, then orbit from 
 | 49 | `huge-strike` | One huge serif word fills the wall behind you, then a red line crosses it out |
 | 50 | `crayon-write` | A red crayon writes your word behind your head, then underlines it |
 | 51 | `fan-build` | Your reel covers deal into a fan behind your head, one card at a time |
+| 52 | `fire-word` | A huge white word slams in behind your head with a flickering flame beside it |
+| 53 | `knockout-text` | A big word over a colour block with your next word cut out of it |
+| 54 | `logo-pop` | Your logos pop onto white tiles and spin round your head |
+| 55 | `confetti-slam` | A word slams in above your head and confetti bursts out around you |
+| 56 | `speed-ramp` | The camera surges in with motion blur while a speed curve ramps 1x to 4x |
 
 Bonus looks: `/effects glitter-spotlight` (golden rays and sparkles), `cover-star look=editorial` (a classic magazine cover) and `liquid-glass-graph look=bento` (a glass dashboard around you).
 
@@ -119,7 +124,7 @@ Just tell Claude what you see ("the word covers my face", "it's too fast"). It w
 
 ## Edit videos with Claude: the Hop Studio family
 
-**[Hop Studio, the AI video editor that lives inside Claude](https://vibha.is/ai-video-studio?source=video-effects-repo)**: 220+ video effects, 47 caption styles, 190+ sound effects and creator-style templates for Instagram Reels, TikTok and YouTube Shorts, in one plugin. One payment, live setup with me.
+**[Hop Studio, the AI video editor that lives inside Claude](https://vibha.is/ai-video-studio?source=video-effects-repo)**: 300+ video effects, 47 caption styles, 190+ sound effects and creator-style templates for Instagram Reels, TikTok and YouTube Shorts, in one plugin. One payment, live setup with me.
 
 Free tools:
 - **[7 free caption styles for Claude](https://github.com/Vibha-Ramprakash/claude-caption-styles)**: animated captions timed to your voice. Type `/captions pop-sticker`

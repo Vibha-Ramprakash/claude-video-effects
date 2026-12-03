@@ -33,9 +33,10 @@ ALIASES = {'the-noise': 'noise', 'the-lineup': 'lineup', 'bill': 'the-bill', 'to
            'liquid-glass': 'liquid-glass-graph', 'glass-graph': 'liquid-glass-graph', 'carousel': 'carousel-spin', 'match': 'match-cut',
            'toggles': 'apple-toggles', 'led': 'led-sign', 'push': 'slow-push', 'push-in': 'slow-push',
            'ots': 'over-the-shoulder-zoom', 'shoulder-zoom': 'over-the-shoulder-zoom', 'corner-zoom': 'over-the-shoulder-zoom',
-           'tape': 'tape-label', 'select': 'select-resize', 'resize': 'select-resize', 'trim': 'wave-trim', 'strike': 'huge-strike', 'crayon': 'crayon-write', 'deal': 'fan-build', 'imessage': 'messages', 'texts': 'messages', 'notifications': 'messages', 'grid': 'place-in-grid', 'profile-grid': 'place-in-grid'}
+           'tape': 'tape-label', 'select': 'select-resize', 'resize': 'select-resize', 'trim': 'wave-trim', 'strike': 'huge-strike', 'crayon': 'crayon-write', 'deal': 'fan-build', 'imessage': 'messages', 'texts': 'messages', 'notifications': 'messages', 'grid': 'place-in-grid', 'profile-grid': 'place-in-grid',
+           'fire': 'fire-word', 'knockout': 'knockout-text', 'logos': 'logo-pop', 'logo-orbit': 'logo-pop', 'confetti': 'confetti-slam', 'ramp': 'speed-ramp', 'speed': 'speed-ramp'}
 LOOK_NAMES = {'glitter-spotlight': ('spotlight', 'sparkle'), 'glitter': ('spotlight', 'sparkle')}  # a named look of another effect
-CARD_FX = ('fan-build', 'noise', 'orbit', 'carousel-spin', 'place-in-grid', 'check-pills', 'profile-wall', 'phone-fan', 'broll-split', 'timeline')
+CARD_FX = ('logo-pop', 'fan-build', 'noise', 'orbit', 'carousel-spin', 'place-in-grid', 'check-pills', 'profile-wall', 'phone-fan', 'broll-split', 'timeline')
 
 
 def effect(name, desc):
@@ -2166,6 +2167,113 @@ def fx_fan_build(c, e):
         if c.lt < t0: break
         q = ease_out((c.lt - t0) / 0.3); a = -95 + (-62 + 124 * i / max(1, n - 1) + 95) * q; r = math.radians(a)
         place(c, cards[i], px + R * math.sin(r), py - R * math.cos(r), 1, -a, al, behind=True)
+
+
+# ---------- pack 6: FX-2 starters (added 3 Dec 2026) ----------
+@effect('fire-word', 'a huge white word slams in behind your head with a flickering flame beside it')
+def fx_fire_word(c, e):
+    al = fade(c, e)
+    t = cached(e, 't', lambda: fit_text(e.o.get('text', 'FIRE').upper(), c.W * 0.62, 'montb', int(c.W * 0.2), fill=(255, 255, 255), shadow=10))
+    k = ease_out(c.lt / 0.16); s = 1.35 - 0.35 * k
+    fl = emoji(e.o.get('emoji', '🔥'), t.height * 0.62)
+    gw = t.width + (fl.width * 0.85 if fl else 0); cy = above_head(c, t.height); x0 = c.W / 2 - gw * s / 2
+    place(c, t, x0 + t.width * s / 2, cy, s, 0, al * clamp(c.lt / 0.06), behind=True)
+    if fl:
+        fs = s * (1 + 0.06 * math.sin(c.lt * 31)); sway = 2.5 * math.sin(c.lt * 17)
+        place(c, fl, x0 + (t.width + fl.width * 0.4) * s, cy - fl.height * 0.08 * fs, fs, sway, al * clamp(c.lt / 0.1), behind=True)
+
+
+@effect('knockout-text', 'a big word over a colour block with your next word cut out of it, so the video shows through the letters')
+def fx_knockout_text(c, e):
+    al = pop(c, 0, 0.22) * fade(c, e)
+    if al <= 0: return
+    def mk():
+        top, low = (e.o.get('text', 'KNOCKOUT|text') + '|').split('|')[:2]
+        col = rgb(e.o.get('color'), (255, 92, 168))
+        a = fit_text(top.upper(), c.W * 0.7, 'anton', int(c.W * 0.2), fill=(255, 255, 255), shadow=8)
+        S = int(a.height * 0.55); f = font('montb', S); bb = f.getbbox(low.upper())
+        pad = int(S * 0.28); w, h = bb[2] - bb[0] + 2 * pad, bb[3] - bb[1] + 2 * pad
+        blk = Image.new('RGBA', (w, h), col + (255,)); m = Image.new('L', (w, h), 255)
+        ImageDraw.Draw(m).text((pad - bb[0], pad - bb[1]), low.upper(), font=f, fill=0)
+        blk.putalpha(m); blk = shadowed(blk, 10, 6, 90)
+        im = Image.new('RGBA', (max(a.width, blk.width), int(a.height * 0.86) + blk.height), (0, 0, 0, 0))
+        im.alpha_composite(a, ((im.width - a.width) // 2, 0)); im.alpha_composite(blk, ((im.width - blk.width) // 2, int(a.height * 0.86)))
+        return im
+    im = cached(e, 'k', mk)
+    place(c, im, c.W / 2, above_head(c, im.height), 0.9 + 0.1 * al, 0, clamp(al * 1.4), behind=True)
+
+
+@effect('logo-pop', 'your logos pop onto white tiles and spin round your head: in front at the bottom, behind at the top')
+def fx_logo_pop(c, e):
+    n = int(e.o.get('count', min(5, max(3, len(e.cards))))); al = fade(c, e); ts = int(c.W * 0.2 * float(e.o.get('size', 1)))
+    def tile(src):
+        im = Image.new('RGBA', (ts, ts), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle([0, 0, ts - 1, ts - 1], ts // 4, fill=(255, 255, 255, 255))
+        lg = src.convert('RGBA'); lg.thumbnail((int(ts * 0.72), int(ts * 0.72)), Image.LANCZOS)
+        mask = Image.new('L', lg.size, 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, lg.width - 1, lg.height - 1], max(2, ts // 10), fill=255)
+        lg.putalpha(Image.fromarray(np.minimum(np.asarray(lg.getchannel('A')), np.asarray(mask))))
+        im.alpha_composite(lg, ((ts - lg.width) // 2, (ts - lg.height) // 2)); return shadowed(im, 10, 6, 110)
+    tiles = cached(e, 'tiles', lambda: [tile(e.cards[i % len(e.cards)]) for i in range(n)])
+    R, sp = max(c.fw * 2.0, c.W * 0.3), float(e.o.get('speed', 1.0)) * 2.2
+    items = []
+    for i in range(n):
+        a = 2 * math.pi * i / n + c.lt * sp + 0.3; z = math.cos(a)
+        items.append((z, i, c.fx + R * math.sin(a), c.fy + c.fw * 1.2 + R * 0.42 * z))
+    for z, i, x, y in sorted(items):
+        k = pop(c, 0.07 * i, 0.3)
+        if k <= 0: continue
+        place(c, tiles[i], x, y, k * (0.78 + 0.22 * z), 0, al * clamp(k * 2), behind=z < 0, guard=z >= 0)
+
+
+@effect('confetti-slam', 'a word slams in above your head and confetti bursts out, some behind you, some in front')
+def fx_confetti_slam(c, e):
+    al = fade(c, e, 0.3)
+    t = cached(e, 't', lambda: fit_text(e.o.get('text', "LET'S GO").upper(), c.W * 0.78, 'anton', int(c.W * 0.19), fill=(255, 255, 255), shadow=10))
+    cx, cy = c.W / 2, above_head(c, t.height); k = ease_out(c.lt / 0.14)
+    place(c, t, cx, cy, 1.7 - 0.7 * k, 0, al * clamp(c.lt / 0.05), behind=True)
+    N = int(e.o.get('count', 140))
+    P = cached(e, 'p', lambda: np.random.default_rng(7).uniform(0, 1, (N, 6)))
+    cols = [(255, 92, 168), (255, 214, 10), (10, 132, 255), (34, 197, 94), (255, 255, 255), (255, 120, 40)]
+    lt = c.lt - 0.08
+    if lt <= 0: return
+    g, s = c.H * 1.6, c.W / 1080
+    lays = [Image.new('RGBA', (c.W, c.H), (0, 0, 0, 0)) for _ in range(2)]; ds = [ImageDraw.Draw(l) for l in lays]
+    for j, (ra, rv, rc, rs, rf, rl) in enumerate(P):
+        ang = math.pi * (1.05 + 0.9 * ra); v = c.H * (0.55 + 0.9 * rv)
+        drag = (1 - math.exp(-2.2 * lt)) / 2.2
+        x = cx + math.cos(ang) * v * drag; y = cy + math.sin(ang) * v * drag + 0.5 * g * lt * lt * 0.55
+        w, h = (14 + 12 * rs) * s, (7 + 5 * rs) * s; spin = lt * (6 + 10 * rf) + rf * 6
+        cw = w * abs(math.cos(lt * (9 + 8 * rl) + rl * 5)) + 1
+        pts = [(x + px * math.cos(spin) - py * math.sin(spin), y + px * math.sin(spin) + py * math.cos(spin)) for px, py in ((-cw / 2, -h / 2), (cw / 2, -h / 2), (cw / 2, h / 2), (-cw / 2, h / 2))]
+        ds[j % 2].polygon(pts, fill=cols[int(rc * len(cols)) % len(cols)] + (255,))
+    ca = al * clamp((2.2 - lt) / 0.6)
+    comp(c, to_np(lays[0]), 0, 0, ca, behind=True); comp(c, to_np(lays[1]), 0, 0, ca, guard=True)
+
+
+@effect('speed-ramp', 'the camera surges in with motion blur while a speed-curve panel above your head ramps 1x to 4x and back')
+def fx_speed_ramp(c, e):
+    u = clamp(c.lt / e.d); top = float(e.o.get('to', 4.0))
+    v = 1 + (top - 1) * math.exp(-((u - 0.5) / 0.17) ** 2); b = (v - 1) / max(0.01, top - 1)
+    zm = min(float(e.o.get('zoom', 1.35)), 2.0); z = 1 + (zm - 1) * ease_inout((u - 0.25) / 0.5)
+    face_cam(c, z, 0.42)
+    if b > 0.08:
+        acc = c.img.copy(); nb = 4; ox, oy = c.fx, c.fy
+        for j in range(1, nb + 1):
+            sz = 1 + 0.045 * b * j / nb; M = np.float32([[sz, 0, ox * (1 - sz)], [0, sz, oy * (1 - sz)]])
+            acc += cv2.warpAffine(c.img, M, (c.W, c.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        c.img = acc / (nb + 1)
+    al = clamp(c.lt / 0.15) * fade(c, e)
+    pw, ph = int(c.W * 0.62), int(c.W * 0.27)
+    def base():
+        im = rrect(pw, ph, int(ph * 0.12), (24, 24, 28, 238)); d = ImageDraw.Draw(im); S = int(ph * 0.13)
+        d.text((S, S * 0.6), 'Speed', font=font('ui', S), fill=(235, 235, 240, 255))
+        x0, x1, y0, y1 = S, pw - S, ph * 0.38, ph - S * 0.8
+        d.line([(x0, y1), (x1, y1)], fill=(80, 80, 90, 255), width=2)
+        pts = [(x0 + (x1 - x0) * q, y1 - (y1 - y0) * math.exp(-((q - 0.5) / 0.17) ** 2)) for q in np.linspace(0, 1, 80)]
+        d.line(pts, fill=(255, 214, 10, 255), width=max(3, ph // 45), joint='curve'); return im, (x0, x1, y0, y1)
+    (im, (x0, x1, y0, y1)) = cached(e, 'panel', base); im = im.copy(); d = ImageDraw.Draw(im); S = int(ph * 0.13)
+    px = x0 + (x1 - x0) * u; d.line([(px, ph * 0.3), (px, y1 + 4)], fill=(255, 255, 255, 255), width=max(2, ph // 70))
+    rd = f'{v:.1f}x'; f = font('uib', S); d.text((pw - S - f.getlength(rd), S * 0.6), rd, font=f, fill=(255, 214, 10, 255))
+    place(c, shadowed(im, 12, 8, 120), c.W / 2, max(c.H * 0.12 + ph / 2, c.fy - c.fw * 1.9), 1, 0, al, behind=True)
 
 
 # ---------- video in/out + tracking ----------

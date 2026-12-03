@@ -1,9 +1,9 @@
 ---
 name: effects
-description: Add any of 51 video effects to a talking-head video (orbit, spotlight, glass widgets, timeline, checklist, headline wall, comment box, phone fan, liquid glass graph, match-cut, iPhone toggles, LED sign, over-the-shoulder zoom, iMessage pop-ups, place-in-grid and more). Effects track the speaker's face and can sit behind their head. Use when the user types /effects, names one of the effects, or asks to add an effect, zoom, grade, sticker or animation to their video.
+description: Add any of 56 video effects to a talking-head video (orbit, spotlight, glass widgets, timeline, checklist, headline wall, comment box, phone fan, liquid glass graph, match-cut, iPhone toggles, LED sign, over-the-shoulder zoom, iMessage pop-ups, place-in-grid, fire word, knockout text, logo pop, confetti slam, speed ramp and more). Effects track the speaker's face and can sit behind their head. Use when the user types /effects, names one of the effects, or asks to add an effect, zoom, grade, sticker or animation to their video.
 ---
 
-# Effects: 51 starter video effects (by @vibha.in.progress)
+# Effects: 56 starter video effects (by @vibha.in.progress)
 
 The user is usually not technical. Keep replies short and friendly, do the work for them, and never ask them to run commands themselves.
 
@@ -38,7 +38,7 @@ Run `bash scripts/setup.sh`. It prints `READY` when done (the first time takes 1
 
 A single effect needs no plan: `.venv/bin/python scripts/fx.py orbit <video> <out.mp4> --start 3 --end 6 --text "..." --opt key=value`.
 
-## The 51 effects
+## The 56 effects
 | # | `fx` name | What it does | Options (all optional) |
 |---|---|---|---|
 | 1 | `noise` | Reels pile up behind your head, one every quarter second | `images` (folder of screenshots or clips), `size` |
@@ -92,6 +92,11 @@ A single effect needs no plan: `.venv/bin/python scripts/fx.py orbit <video> <ou
 | 49 | `huge-strike` | One huge serif word wipes in behind your head, then a red line crosses it out | `text`, `at` (seconds into the effect when the strike lands, default 0.6) |
 | 50 | `crayon-write` | A red crayon writes your word behind your head, then underlines it and flies off | `text` |
 | 51 | `fan-build` | Your reel covers deal into a fan behind your head, one card at a time | `images` (folder of your covers), `count` (default 13) |
+| 52 | `fire-word` | A huge white word slams in behind your head with a flickering flame beside it | `text`, `emoji` (default 🔥) |
+| 53 | `knockout-text` | A big word over a colour block with your next word cut out of it, so the video shows through the letters | `text` (two words with `\|`), `color` |
+| 54 | `logo-pop` | Your logos pop onto white tiles and spin round your head: in front at your chest, behind at the top | `images` (folder of logo PNGs), `count`, `size`, `speed` |
+| 55 | `confetti-slam` | A word slams in above your head and confetti bursts out, some behind you, some in front | `text`, `count` (default 140) |
+| 56 | `speed-ramp` | The camera surges in with motion blur while a speed-curve panel above your head ramps 1x to 4x and back | `to` (top speed, default 4), `zoom` (default 1.35) |
 
 **Named looks** (same effect, a fancier look; they don't add to the count):
 - `glitter-spotlight` = `spotlight` with `look=sparkle`: the room goes dark, golden rays burst from behind your head, a big gold word with a shine sweep, twinkling sparkles and a glow around you. `text` (the word), `color`, `push`.
@@ -99,7 +104,7 @@ A single effect needs no plan: `.venv/bin/python scripts/fx.py orbit <video> <ou
 - `liquid-glass-graph` with `look=bento`: the climbing graph moves to a smoked glass screen behind your head, with glass bento tiles in front of you (a donut, a KPI, bars). `text`, `from`, `to`, `donut` (`29%::label`), `kpi` (`672K::label`), `bars` (`197\|140\|124::label`).
 - `apple-toggles` now sits above you, tucked behind your head, with a gentle zoom (`pos=below` for the old under-the-chin card; `overlap`, `zoom`).
 
-Aliases work too: `bill`, `to-do`, `follow`, `stamp`, `countdown`, `cover`, `rain`, `pause`.
+Aliases work too: `fire`, `knockout`, `logos`, `confetti`, `ramp`, `bill`, `to-do`, `follow`, `stamp`, `countdown`, `cover`, `rain`, `pause`.
 
 ## Rules
 - Never cover the face. Everything either goes behind the person or avoids the face by itself; if a check frame still shows text over the face, move it (`x`, `y`) or shorten the text.
